@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Personas - Detección con IA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎯 Detector de Personas con Identificación Facial</h1>
+                <p>Cada persona se cuenta una sola vez - Identificación por rostro</p>
+            </div>
+        </header>
+
+        <!-- Panel Principal -->
+        <main class="main-content">
+            <!-- Selector de Modo -->
+            <section class="mode-selector">
+                <h2>Selecciona el modo de operación</h2>
+                <div class="mode-buttons">
+                    <button id="btnWebcam" class="mode-btn active" data-mode="webcam">
+                        <span class="icon">📷</span>
+                        <span class="text">
+                            <strong>Webcam</strong>
+                            <small>Tiempo real con identificación</small>
+                        </span>
+                    </button>
+                    <button id="btnVideo" class="mode-btn" data-mode="video">
+                        <span class="icon">🎬</span>
+                        <span class="text">
+                            <strong>Video Guardado</strong>
+                            <small>Procesar video con ROI interactiva</small>
+                        </span>
+                    </button>
+                    <button id="btnBatch" class="mode-btn" data-mode="batch">
+                        <span class="icon">⚙️</span>
+                        <span class="text">
+                            <strong>Procesamiento por Lotes</strong>
+                            <small>Análisis detallado de múltiples frames</small>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Contenedor de Visualización -->
+            <section class="video-container">
+                <div class="video-wrapper">
+                    <video id="videoElement" playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div id="loadingSpinner" class="spinner hidden">
+                        <div class="spinner-animation"></div>
+                        <p>Cargando modelos...</p>
+                    </div>
+                </div>
+
+                <!-- Panel de Controles -->
+                <div class="controls-panel">
+                    <div class="controls-row">
+                        <button id="btnStart" class="btn btn-primary">
+                            <span class="icon">▶️</span> Iniciar
+                        </button>
+                        <button id="btnStop" class="btn btn-secondary" disabled>
+                            <span class="icon">⏹️</span> Detener
+                        </button>
+                        <button id="btnDownloadCSV" class="btn btn-success" disabled>
+                            <span class="icon">💾</span> Descargar CSV
+                        </button>
+                    </div>
+
+                    <div class="controls-row">
+                        <label for="inputROI" class="btn btn-info">
+                            <span class="icon">🎯</span> Cargar Video
+                            <input type="file" id="inputROI" accept="video/*" style="display: none;">
+                        </label>
+                        <label for="inputFilename" class="label-inline">
+                            <span>Nombre archivo CSV:</span>
+                            <input type="text" id="inputFilename" placeholder="detecciones.csv" value="detecciones">
+                        </label>
+                    </div>
+
+                    <div class="controls-row">
+                        <label class="label-inline">
+                            <span>Confianza:</span>
+                            <input type="range" id="confidence" min="0.3" max="0.95" step="0.05" value="0.45">
+                            <span id="confidenceValue">45%</span>
+                        </label>
+                        <label class="label-inline">
+                            <span>Usar Identificación Facial:</span>
+                            <input type="checkbox" id="useFaceRecognition" checked>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de Estadísticas -->
+            <section class="stats-panel">
+                <div class="stat-card">
+                    <div class="stat-value" id="countInROI">0</div>
+                    <div class="stat-label">En zona actualmente</div>
+                </div>
+                <div class="stat-card highlighted">
+                    <div class="stat-value" id="totalCounted">0</div>
+                    <div class="stat-label">Total contadas (únicas)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="faceCount">0</div>
+                    <div class="stat-label">Rostros identificados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="fps">0</div>
+                    <div class="stat-label">FPS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="runtime">0:00</div>
+                    <div class="stat-label">Tiempo transcurrido</div>
+                </div>
+            </section>
+
+            <!-- Log Panel -->
+            <section class="log-panel">
+                <h3>📋 Registro de actividad</h3>
+                <div id="logContent" class="log-content">
+                    <p class="log-info">Sistema listo. Selecciona un modo para comenzar.</p>
+                </div>
+                <button id="btnClearLog" class="btn btn-small">Limpiar registro</button>
+            </section>
+
+            <!-- Panel de ROI (disponible para modo video) -->
+            <section id="roiSection" class="roi-section hidden">
+                <h3>Configurar Zona de Conteo (ROI)</h3>
+                <div class="roi-instructions">
+                    <p><strong>Instrucciones:</strong></p>
+                    <ul>
+                        <li>✓ Haz clic izquierdo para agregar puntos a la zona</li>
+                        <li>✗ Haz clic derecho para eliminar el último punto</li>
+                        <li>✓ Se necesitan mínimo 3 puntos para definir la zona</li>
+                        <li>✓ Se dibujará un polígono verde con tus puntos</li>
+                    </ul>
+                </div>
+                <div class="roi-preview">
+                    <canvas id="roiCanvas"></canvas>
+                </div>
+                <div class="roi-controls">
+                    <button id="btnConfirmROI" class="btn btn-primary" disabled>
+                        ✓ Confirmar ROI
+                    </button>
+                    <button id="btnResetROI" class="btn btn-secondary">
+                        ✗ Limpiar puntos
+                    </button>
+                    <span id="roiPointCount" class="roi-info">Puntos: 0</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Inteligencia Artificial II - Detección de Personas con YOLO8 & Reconocimiento Facial</p>
+            <p>Modelos: YOLOv8n | Face Recognition: face-api.js</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

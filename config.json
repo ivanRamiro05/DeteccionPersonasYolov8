@@ -1,0 +1,157 @@
+{
+  "proyecto": {
+    "nombre": "Sistema de Detección de Personas con YOLOv8",
+    "version": "1.0.0",
+    "descripcion": "Detección y conteo automático de personas en tiempo real",
+    "autor": "Inteligencia Artificial II"
+  },
+  
+  "modelos": {
+    "predeterminado": "yolov8n.pt",
+    "disponibles": [
+      {
+        "nombre": "yolov8n",
+        "tamaño_mb": 6.3,
+        "uso": "Móvil - Más rápido",
+        "fps_cpu": 50,
+        "fps_gpu": 250,
+        "precisión": "80%"
+      },
+      {
+        "nombre": "yolov8s",
+        "tamaño_mb": 22,
+        "uso": "Tablet/Web",
+        "fps_cpu": 35,
+        "fps_gpu": 165,
+        "precisión": "87%"
+      },
+      {
+        "nombre": "yolov8m",
+        "tamaño_mb": 49,
+        "uso": "Desktop",
+        "fps_cpu": 20,
+        "fps_gpu": 123,
+        "precisión": "90%"
+      }
+    ]
+  },
+
+  "deteccion": {
+    "umbral_confianza": 0.5,
+    "tamaño_entrada": 640,
+    "tamaño_entrada_movil": 320,
+    "clases": {
+      "0": "persona",
+      "1": "bicicleta",
+      "2": "auto"
+    },
+    "mostrar_solo": ["persona"]
+  },
+
+  "roi": {
+    "predeterminada": [
+      [100, 100],
+      [900, 100],
+      [900, 700],
+      [100, 700]
+    ],
+    "descripcion": "Zona de interés - puntos en formato [x, y]"
+  },
+
+  "python": {
+    "version_minima": "3.8",
+    "dependencias": [
+      "ultralytics>=8.0.0",
+      "opencv-python>=4.8.0",
+      "numpy>=1.24.0",
+      "torch>=2.0.0"
+    ],
+    "opcionales": {
+      "cuda": "GPU NVIDIA para acelerar",
+      "tensorrt": "Optimización de TensorFlow"
+    }
+  },
+
+  "android": {
+    "version_api_minima": 24,
+    "version_api_objetivo": 34,
+    "ram_minima_mb": 150,
+    "espacio_aplicacion_mb": 50,
+    "caracteristicas_requeridas": [
+      "android.hardware.camera",
+      "android.permission.CAMERA"
+    ],
+    "aceleradores":["GPU", "NNAPI"],
+    "delegados": {
+      "gpu": "Preferido si disponible",
+      "nnapi": "Alternativa eficiente",
+      "cpu": "Fallback"
+    }
+  },
+
+  "rendimiento": {
+    "metricas_esperadas": {
+      "fps_promedio": 30,
+      "latencia_ms": 33,
+      "memoria_mb": 200,
+      "cpu_percent": 50,
+      "bateria_horas": 3
+    },
+    "optimizaciones": {
+      "cuantizacion": "int8 para más velocidad",
+      "batch_size": 1,
+      "thread_pool": 4
+    }
+  },
+
+  "conversion_modelos": {
+    "formatos_soportados": [
+      "tflite",
+      "onnx",
+      "torchscript",
+      "saved_model"
+    ],
+    "recomendados": {
+      "movil": "tflite",
+      "web": "onnx",
+      "servidor": "saved_model"
+    }
+  },
+
+  "recursos": {
+    "colores": {
+      "primario": "#2196F3",
+      "acento": "#FF9800",
+      "fondo": "#121212",
+      "texto": "#FFFFFF",
+      "roi": "#00FF00"
+    },
+    "iconos": {
+      "camara": "ic_camera",
+      "estadisticas": "ic_stats",
+      "configuracion": "ic_settings"
+    }
+  },
+
+  "logging": {
+    "nivel": "INFO",
+    "formato": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "archivo": "logs/detector.log"
+  },
+
+  "directorios": {
+    "modelos": "models/",
+    "python": "python/",
+    "android": "android_app/",
+    "logs": "logs/",
+    "outputs": "outputs/",
+    "videos": "videos/"
+  },
+
+  "documentacion": {
+    "readme": "README.md",
+    "compilacion_apk": "COMPILACION_APK.md",
+    "guia_rapida": "GUIA_RAPIDA.py",
+    "calidad_codigo": "review_y_calidad_codigo.md"
+  }
+}

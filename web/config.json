@@ -1,0 +1,92 @@
+{
+  "application": {
+    "name": "Detector de Personas - Aplicación Web",
+    "version": "1.0.0",
+    "description": "Interfaz web para detección de personas con YOLO y reconocimiento facial",
+    "author": "Inteligencia Artificial II"
+  },
+  "backend": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": true,
+    "max_upload": 500,
+    "upload_folder": "uploads"
+  },
+  "frontend": {
+    "api_base": "http://localhost:5000/api",
+    "max_log_entries": 100,
+    "video_max_width": 1280,
+    "canvas_max_height": 600
+  },
+  "detection": {
+    "model": "yolov8n.pt",
+    "confidence_default": 0.45,
+    "confidence_min": 0.3,
+    "confidence_max": 0.95,
+    "confidence_step": 0.05,
+    "use_face_recognition": true,
+    "batch_frames": 300
+  },
+  "modes": {
+    "webcam": {
+      "enabled": true,
+      "description": "Detección en tiempo real desde webcam",
+      "icon": "📷",
+      "features": ["real-time", "face-recognition", "roi-enabled"]
+    },
+    "video": {
+      "enabled": true,
+      "description": "Procesar video guardado con ROI",
+      "icon": "🎬",
+      "features": ["batch-processing", "roi-selector", "face-recognition"]
+    },
+    "batch": {
+      "enabled": true,
+      "description": "Procesamiento por lotes",
+      "icon": "⚙️",
+      "features": ["batch-processing", "face-recognition", "fixed-frames"]
+    }
+  },
+  "ui": {
+    "theme": "light",
+    "colors": {
+      "primary": "#2563eb",
+      "primary_dark": "#1e40af",
+      "secondary": "#10b981",
+      "success": "#34d399",
+      "warning": "#f59e0b",
+      "danger": "#ef4444",
+      "info": "#06b6d4"
+    },
+    "responsive": true,
+    "mobile_breakpoint": 768
+  },
+  "performance": {
+    "enable_gpu": true,
+    "batch_size": 1,
+    "num_workers": 0,
+    "cache_enabled": true,
+    "max_cache_size_mb": 100
+  },
+  "export": {
+    "csv_enabled": true,
+    "formats": ["csv"],
+    "default_filename": "detecciones.csv",
+    "include_fields": ["frame", "total_counted", "count_in_roi", "face_count", "fps"]
+  },
+  "logging": {
+    "level": "INFO",
+    "max_entries": 100,
+    "timestamp_format": "HH:MM:SS"
+  },
+  "endpoints": {
+    "health": "/api/health",
+    "detect": "/api/detect",
+    "upload_video": "/api/upload-video",
+    "get_frame": "/api/get-frame",
+    "process_video": "/api/process-video",
+    "export_csv": "/api/export-csv",
+    "stats": "/api/stats",
+    "reset": "/api/reset"
+  }
+}

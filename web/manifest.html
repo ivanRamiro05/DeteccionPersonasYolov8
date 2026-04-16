@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detector de Personas - Web App Manifest</title>
+</head>
+<body>
+    <h1>🎯 Detector de Personas - Aplicación Web Completa</h1>
+    
+    <h2>📦 Archivos Creados</h2>
+    <ul>
+        <li><strong>index.html</strong> - Interfaz web (estructura HTML5)</li>
+        <li><strong>style.css</strong> - Estilos CSS3 responsive</li>
+        <li><strong>app.js</strong> - Lógica JavaScript (480+ líneas)</li>
+        <li><strong>app_backend.py</strong> - Backend Flask (350+ líneas)</li>
+        <li><strong>config.json</strong> - Configuración de la app</li>
+        <li><strong>requirements.txt</strong> - Dependencias Python</li>
+        <li><strong>start.bat</strong> - Script inicio Windows</li>
+        <li><strong>start.sh</strong> - Script inicio Linux/Mac</li>
+        <li><strong>start.py</strong> - Script inicio Python</li>
+        <li><strong>README.md</strong> - Documentación técnica</li>
+        <li><strong>INICIO_RAPIDO.md</strong> - Guía Windows</li>
+        <li><strong>RESUMEN.md</strong> - Documento resumen</li>
+        <li><strong>uploads/</strong> - Carpeta para videos subidos</li>
+    </ul>
+    
+    <h2>🎯 3 Modos de Operación</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <td><strong>📷 WEBCAM</strong></td>
+            <td>Tiempo real con identificación facial<br/>Cada persona se cuenta UNA sola vez</td>
+        </tr>
+        <tr>
+            <td><strong>🎬 VIDEO</strong></td>
+            <td>Procesar videos con ROI interactiva<br/>Dibuja la zona de conteo</td>
+        </tr>
+        <tr>
+            <td><strong>⚙️ BATCH</strong></td>
+            <td>300 frames de webcam automáticamente<br/>Análisis detallado por lotes</td>
+        </tr>
+    </table>
+    
+    <h2>✨ Características</h2>
+    <ul>
+        <li>✓ Reconocimiento facial avanzado</li>
+        <li>✓ Selector ROI interactivo (dibuja zona)</li>
+        <li>✓ Estadísticas en tiempo real</li>
+        <li>✓ Control de confianza (slider)</li>
+        <li>✓ Descarga automática de CSV</li>
+        <li>✓ Interface moderna y responsiva</li>
+        <li>✓ Logs de actividad en vivo</li>
+        <li>✓ Funciona en móvil y desktop</li>
+    </ul>
+    
+    <h2>🚀 Inicio Rápido</h2>
+    <pre>
+cd "Deteccion de personas\web"
+.\start.bat
+# O:
+python app_backend.py
+# Navegador: http://localhost:5000/web/index.html
+    </pre>
+    
+    <h2>📊 Estadísticas en Tiempo Real</h2>
+    <ul>
+        <li><strong>En zona actualmente</strong>: Personas en ROI ahora</li>
+        <li><strong>Total contadas (únicas)</strong>: Personas diferentes identificadas</li>
+        <li><strong>Rostros identificados</strong>: Rostros en base de datos</li>
+        <li><strong>FPS</strong>: Frames por segundo procesados</li>
+        <li><strong>Tiempo transcurrido</strong>: Duración de sesión</li>
+    </ul>
+    
+    <h2>🎚️ Controles</h2>
+    <ul>
+        <li><strong>Confianza</strong>: 30%-95% de umbral</li>
+        <li><strong>Identificación Facial</strong>: Toggle on/off</li>
+        <li><strong>Nombre CSV</strong>: Personalizar descarga</li>
+        <li><strong>▶️ Iniciar</strong>: Comenzar detección</li>
+        <li><strong>⏹️ Detener</strong>: Pausar captura</li>
+        <li><strong>💾 Descargar</strong>: Exportar CSV</li>
+    </ul>
+    
+    <h2>🏗️ Stack Técnico</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <td><strong>Frontend</strong></td>
+            <td>HTML5 + CSS3 + JavaScript Vanilla</td>
+        </tr>
+        <tr>
+            <td><strong>Backend</strong></td>
+            <td>Python Flask + CORS</td>
+        </tr>
+        <tr>
+            <td><strong>Detección</strong></td>
+            <td>YOLOv8 Nano (ligero)</td>
+        </tr>
+        <tr>
+            <td><strong>Identificación</strong></td>
+            <td>Face Recognition Library</td>
+        </tr>
+        <tr>
+            <td><strong>Procesamiento</strong></td>
+            <td>OpenCV + NumPy</td>
+        </tr>
+    </table>
+    
+    <h2>📁 Estructura del Proyecto</h2>
+    <pre>
+Deteccion de personas/
+├── web/
+│   ├── index.html ............... Frontend
+│   ├── style.css ............... Estilos
+│   ├── app.js .................. Lógica
+│   ├── app_backend.py ........... Backend
+│   ├── config.json ............. Config
+│   ├── requirements.txt ......... Deps
+│   ├── start.bat ............... Win
+│   ├── start.sh ................ Unix
+│   ├── README.md ............... Doc
+│   ├── INICIO_RAPIDO.md ........ Win Guide
+│   ├── RESUMEN.md .............. Summary
+│   └── uploads/ ............... Tmp Videos
+├── python/
+│   ├── person_detector.py ....... Main
+│   └── requirements.txt ........ Deps
+├── yolov8n.pt ................. Modelo
+└── ...
+    </pre>
+    
+    <h2>📖 Documentación</h2>
+    <ul>
+        <li><strong>README.md</strong>: Documentación técnica completa (150+ líneas)</li>
+        <li><strong>INICIO_RAPIDO.md</strong>: Cómo ejecutar en Windows</li>
+        <li><strong>RESUMEN.md</strong>: Resumen ejecutivo (300+ líneas)</li>
+        <li><strong>config.json</strong>: Parámetros configurables</li>
+    </ul>
+    
+    <h2>⚙️ Requisitos</h2>
+    <ul>
+        <li>Python 3.8+</li>
+        <li>Navegador moderno (Chrome, Firefox, Edge)</li>
+        <li>Cámara web (para modo webcam)</li>
+        <li>CUDA 11.8+ (opcional - para GPU)</li>
+    </ul>
+    
+    <h2>📋 Checklist Antes de Ejecutar</h2>
+    <ul>
+        <li>[ ] Python instalado</li>
+        <li>[ ] Archivos en /web/ creados</li>
+        <li>[ ] yolov8n.pt descargado</li>
+        <li>[ ] person_detector.py en python/</li>
+        <li>[ ] pip install -r requirements.txt ejecutado</li>
+    </ul>
+    
+    <h2>🔧 Ejecución</h2>
+    <h3>Terminal 1: Backend</h3>
+    <pre>cd Deteccion\ de\ personas\web
+python app_backend.py</pre>
+    
+    <h3>Navegador</h3>
+    <pre>http://localhost:5000/web/index.html</pre>
+    
+    <h2>🎓 Ejemplo Completo</h2>
+    <pre>
+1. Ejecutar: python app_backend.py
+2. Abrir: http://localhost:5000/web/index.html
+3. Seleccionar: 📷 Webcam
+4. Presionar: ▶️ Iniciar
+5. Permitir acceso a cámara
+6. Ver estadísticas en tiempo real
+7. Presionar: ⏹️ Detener
+8. Descargar: 💾 CSV
+    </pre>
+    
+    <h2>🆘 Soporte</h2>
+    <ul>
+        <li><strong>Backend no inicia</strong>: Ver puerto 5000</li>
+        <li><strong>Modelo no encontrado</strong>: Ejecutar download_models.py</li>
+        <li><strong>Cámara no funciona</strong>: Verificar permisos</li>
+        <li><strong>Más ayuda</strong>: Ver INICIO_RAPIDO.md</li>
+    </ul>
+    
+    <h2>✅ Estado</h2>
+    <p><strong>✓ COMPLETO Y FUNCIONAL</strong></p>
+    <ul>
+        <li>Frontend: 100% (HTML, CSS, JS)</li>
+        <li>Backend: 100% (Flask, API)</li>
+        <li>Documentación: 100% (3 archivos)</li>
+        <li>Scripts: 100% (3 launchers)</li>
+    </ul>
+    
+    <hr>
+    <p><strong>Versión</strong>: 1.0.0 | <strong>Estado</strong>: ✅ Listo | <strong>Archivos</strong>: 13</p>
+</body>
+</html>
